@@ -45,9 +45,9 @@ header .eyebrow{color:var(--cyan)}
 .sub{padding:88px 0}.section-head{margin-bottom:37px}.section-head p{color:var(--muted)}
 h2{color:#f3f6ff;letter-spacing:-.045em}.section-head .eyebrow,.experience .eyebrow{color:var(--cyan)}
 .project{--project:#63e4fa;--project-rgb:99,228,250;background:#121b2c;border:1px solid #35415d;border-radius:16px;box-shadow:0 8px 24px #03071138;transition:transform .22s ease,border-color .22s ease}
-.project:nth-child(2){--project:#bca9ff;--project-rgb:188,169,255}
-.project:nth-child(3){--project:#ffb3a5;--project-rgb:255,179,165}
-.project:nth-child(4){--project:#75e4cc;--project-rgb:117,228,204}
+.project:nth-child(3){--project:#bca9ff;--project-rgb:188,169,255}
+.project:nth-child(4){--project:#ffb3a5;--project-rgb:255,179,165}
+.project:nth-child(5){--project:#75e4cc;--project-rgb:117,228,204}
 .project:hover{transform:translateY(-3px);border-color:rgba(var(--project-rgb),.65)}
 .project .visual{position:relative;min-height:176px;background:radial-gradient(ellipse at 100% 0,rgba(var(--project-rgb),.19),transparent 58%),linear-gradient(145deg,#142239,#101b2b);border-bottom:1px solid rgba(var(--project-rgb),.28);padding:25px;overflow:hidden}
 .project .visual:after{content:"";position:absolute;right:-66px;top:-66px;width:188px;height:188px;border-radius:50%;border:1px solid rgba(var(--project-rgb),.16);box-shadow:0 0 0 22px rgba(var(--project-rgb),.05),0 0 0 42px rgba(var(--project-rgb),.035);pointer-events:none}
@@ -88,6 +88,12 @@ section[id],footer[id]{scroll-margin-top:24px}
 }
 @media(prefers-reduced-motion:reduce){.button,.project{transition:none}.button:hover,.project:hover{transform:none}}
 
+
+/* Featured collaborative project */
+.project.hackshield{grid-column:1/-1;display:grid;grid-template-columns:.85fr 1.15fr;--project:#f8ca8e;--project-rgb:248,202,142}
+.project.hackshield .visual{border-bottom:0;border-right:1px solid rgba(var(--project-rgb),.28);min-height:100%}
+.project.hackshield .metric{font-size:clamp(2.7rem,5.6vw,4rem)}
+@media(max-width:800px){.project.hackshield{display:flex}.project.hackshield .visual{border-right:0;border-bottom:1px solid rgba(var(--project-rgb),.28);min-height:158px}}
 </style>
 </head>
 <body>
@@ -117,8 +123,17 @@ section[id],footer[id]{scroll-margin-top:24px}
 </header>
 <main id="main">
   <section class="wrap sub" id="projects">
-    <div class="section-head"><div><p class="eyebrow">Open-source work</p><h2>Selected projects</h2></div><p>Four practical engineering projects, each demonstrating a different part of the machine learning lifecycle.</p></div>
+    <div class="section-head"><div><p class="eyebrow">Open-source work</p><h2>Selected projects</h2></div><p>Five practical engineering projects, each demonstrating a different part of the machine learning lifecycle.</p></div>
     <div class="cards">
+      <article class="project hackshield">
+        <div class="visual" aria-label="Reported held-out synthetic test-v2 results: 77.1 percent correct decision and route">
+          <div class="visual-title">Held-out synthetic test-v2 · Team AIAC24</div>
+          <div class="metric">77.1%</div>
+          <div class="metric-label">correct decision and route · 94.9% automatic-decision precision (37/39)</div>
+          <div class="diagram"><span class="node">4 modalities</span><span class="arrow">→</span><span class="node">EvidenceStore</span><span class="arrow">→</span><span class="node">Decision / review</span></div>
+        </div>
+        <div class="project-content"><div class="project-type">AXA HackShield 2026 · Team AIAC24</div><h3>VeriClaim — Explainable Insurance Claims AI</h3><p>Contributed to a team prototype for automobile insurance claim triage. The local pipeline combines forms, policies, photos and quotations, validates structured evidence, retrieves relevant policy clauses, scores fraud signals and routes uncertain claims to human review.</p><p>Includes a fine-tuned EfficientNet-B0 vehicle-damage model, a deterministic evidence-only arbiter, evidence-citation validation and a Streamlit demonstration.</p><p class="note">Evaluation reported by the team: 100% valid citations on synthetic test-v2; 59.4% of cases routed to human review. Prototype results do not represent production performance.</p><div class="project-info"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">EfficientNet-B0</span><span class="tag">TF-IDF</span><span class="tag">Pydantic</span><span class="tag">Streamlit</span></div><a class="repo" href="https://github.com/ismailzoukenissas/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_AIAC24">Team submission & evaluation reports →</a></div>
+      </article>
       <article class="project">
         <div class="visual" aria-label="Churn dataset contains 7,043 customer records"><div class="visual-title">Telco dataset</div><div class="metric">7,043</div><div class="metric-label">customer records analyzed</div><div class="diagram"><span class="node">Raw data</span><span class="arrow">→</span><span class="node">Features</span><span class="arrow">→</span><span class="node">XGBoost</span><span class="arrow">→</span><span class="node">API</span></div></div>
         <div class="project-content"><div class="project-type">Predictive ML · Deployment</div><h3>Customer Churn Prediction API</h3><p>Developed a preprocessing and feature engineering pipeline, compared Random Forest with XGBoost, and served churn probabilities through FastAPI. Reported ROC-AUC approximately 0.83.</p><p class="note">The current decision threshold was tuned on test data; independent post-tuning evaluation is still needed.</p><div class="project-info"><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">FastAPI</span><span class="tag">Docker</span></div><a class="repo" href="https://github.com/Mustapha-Fadad/Churn_prediction__api">Repository & documentation →</a></div>
